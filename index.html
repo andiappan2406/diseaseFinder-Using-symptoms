@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainy Doctor - Comprehensive Medical Reference</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #334155;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.2);
+            --bg: #0a0a0a;
+            --surface: #1a1a1a;
+            --border: #2d2d2d;
+            --text-main: #e2e8f0;
+            --text-light: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.2);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            outline: none; 
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 20%);
+        }
+
+        /* Enhanced sidebar with company branding */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            z-index: 10;
+            border-right: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px var(--gold-glow);
+            position: relative;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .logo i { 
+            color: var(--accent); 
+            font-size: 26px; 
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px var(--gold-glow); }
+            to { text-shadow: 0 0 20px var(--gold-glow), 0 0 30px var(--gold); }
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item.active {
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--gold);
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-item:hover:not(.active) { 
+            background: rgba(37, 99, 235, 0.1); 
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .top-bar {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+        }
+
+        /* Input Card with Glass Effect */
+        .input-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .input-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus { 
+            border-color: var(--accent); 
+            box-shadow: 0 0 0 4px var(--accent-glow);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        
+        .search-icon { 
+            position: absolute; 
+            left: 18px; 
+            top: 18px; 
+            color: var(--text-light); 
+            font-size: 18px;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .suggestion-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .suggestion-item:last-child { border-bottom: none; }
+        
+        .suggestion-item:hover { 
+            background: rgba(37, 99, 235, 0.2); 
+            color: var(--gold);
+        }
+
+        /* Tags Container */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+            min-height: 50px;
+            padding: 16px;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(255, 215, 0, 0.2));
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+            cursor: default;
+        }
+
+        .tag.remove {
+            cursor: pointer;
+        }
+        
+        .tag.remove i { 
+            cursor: pointer; 
+            opacity: 0.6; 
+            transition: all 0.2s ease;
+        }
+        
+        .tag.remove i:hover { 
+            opacity: 1; 
+            transform: scale(1.2);
+            color: var(--danger);
+        }
+
+        @keyframes popIn { 
+            from { transform: scale(0.8); opacity: 0; } 
+            to { transform: scale(1); opacity: 1; } 
+        }
+
+        /* Results Panel */
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .diagnosis-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            animation: slideUp 0.4s forwards;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .diagnosis-card.top-match {
+            border: 2px solid var(--gold);
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.8) 0%, rgba(255, 215, 0, 0.1) 100%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .match-score {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--gold);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+            animation: pulse 2s infinite;
+        }
+        
+        .top-match .match-score { 
+            border-color: var(--gold);
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .disease-title { 
+            font-size: 20px; 
+            font-weight: 700; 
+            margin-bottom: 8px; 
+            color: var(--gold);
+        }
+        
+        .disease-desc { 
+            font-size: 14px; 
+            color: var(--text-light); 
+            line-height: 1.6; 
+            margin-bottom: 16px; 
+        }
+
+        .progress-bg { 
+            height: 8px; 
+            background: var(--border); 
+            border-radius: 4px; 
+            overflow: hidden; 
+            margin-top: 12px; 
+            position: relative;
+        }
+        
+        .progress-fill { 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--accent), var(--gold)); 
+            border-radius: 4px; 
+            width: 0%; 
+            transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: progress-shine 2s infinite;
+        }
+
+        @keyframes progress-shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: auto;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .action-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 100px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .empty-state i { 
+            font-size: 48px; 
+            margin-bottom: 16px; 
+            opacity: 0.3; 
+            color: var(--accent);
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+        }
+        
+        .sev-mild { 
+            background: rgba(16, 185, 129, 0.2); 
+            color: #10b981; 
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        
+        .sev-moderate { 
+            background: rgba(245, 158, 11, 0.2); 
+            color: #f59e0b; 
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+        
+        .sev-severe { 
+            background: rgba(239, 68, 68, 0.2); 
+            color: #ef4444; 
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .disclaimer {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #fca5a5;
+            margin-top: 24px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #a3e635;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @media (max-width: 900px) {
+            .content-area { 
+                grid-template-columns: 1fr; 
+            }
+            .sidebar { 
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-brain"></i> Brainy Doctor
+        </div>
+        <div class="nav-item active">
+            <i class="fas fa-stethoscope"></i> Diagnosis
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-history"></i> History
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-hospital"></i> Hospitals
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-book-medical"></i> Knowledge Base
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-capsules"></i> Medications
+        </div>
+        <div class="nav-item" style="margin-top: auto;">
+            <i class="fas fa-cog"></i> Settings
+        </div>
+    </nav>
+
+    <main class="main">
+        <header class="top-bar">
+            <h3 style="font-weight: 600; color: var(--gold);">Clinical Assessment</h3>
+            <div class="system-status">
+                <div class="status-indicator"></div>
+                <span>Offline Mode Active</span>
+            </div>
+        </header>
+
+        <div class="content-area">
+            
+            <div class="input-section">
+                <div class="input-card">
+                    <h2 style="margin-bottom: 8px; color: var(--gold);">Patient Symptoms</h2>
+                    <p style="color: var(--text-light); margin-bottom: 24px;">Enter observed symptoms for reference analysis.</p>
+
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="symptomSearch" placeholder="Enter symptoms (e.g., Chest Pain, Fever, Nausea)..." autocomplete="off">
+                        <div class="suggestions" id="suggestionsBox"></div>
+                    </div>
+
+                    <div class="tags-container" id="selectedTags">
+                        <!-- Tags will appear here -->
+                    </div>
+
+                    <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); padding: 16px; border-radius: 12px; font-size: 13px; color: #fbbf24; margin-bottom: 24px;">
+                        <i class="fas fa-lightbulb" style="margin-right: 8px;"></i>
+                        <strong>Tip:</strong> Be specific. "Sharp Chest Pain" vs "Dull Chest Pain" can indicate different conditions.
+                    </div>
+
+                    <button class="action-btn" id="analyzeBtn">
+                        <i class="fas fa-microscope" style="margin-right: 10px;"></i> Analyze Symptoms
+                    </button>
+                    <button style="background: transparent; border: none; width: 100%; margin-top: 12px; color: var(--text-light); cursor: pointer;" id="clearBtn">Clear All</button>
+                    
+                    <div class="disclaimer">
+                        <i class="fas fa-exclamation-triangle"></i> This tool provides preliminary analysis only. Always consult a qualified healthcare professional for diagnosis and treatment.
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-panel" id="resultsPanel">
+                <div class="empty-state">
+                    <i class="fas fa-user-md"></i>
+                    <h3 style="color: var(--gold);">Awaiting Clinical Data</h3>
+                    <p>Enter symptoms to analyze potential conditions.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+<script>
+    // --- COMPREHENSIVE MEDICAL KNOWLEDGE BASE ---
+    // Note: This is a reference database, not a diagnostic engine
+    // For actual diagnosis, consult qualified healthcare professionals
+    
+    const symptomDatabase = [
+        // Respiratory
+        "Cough", "Dry Cough", "Wet Cough", "Coughing Blood", "Shortness of Breath", 
+        "Difficulty Breathing", "Wheezing", "Chest Pain", "Chest Tightness", "Chest Pressure",
+        
+        // Cardiovascular
+        "Palpitations", "Irregular Heartbeat", "Chest Heaviness", "Arm Pain", "Jaw Pain",
+        
+        // GI
+        "Nausea", "Vomiting", "Diarrhea", "Constipation", "Stomach Ache", "Abdominal Cramps", 
+        "Bloating", "Loss of Appetite", "Blood in Stool", "Rectal Bleeding",
+        
+        // Neurological
+        "Headache", "Severe Headache", "Migraine", "Dizziness", "Fainting", "Confusion", 
+        "Slurred Speech", "Vision Changes", "Seizures", "Tremors",
+        
+        // Musculoskeletal
+        "Muscle Pain", "Body Aches", "Joint Pain", "Joint Swelling", "Stiff Neck", "Back Pain",
+        
+        // General
+        "Fever", "High Fever", "Low-grade Fever", "Chills", "Fatigue", "Weakness", "Weight Loss",
+        
+        // ENT
+        "Sore Throat", "Runny Nose", "Stuffy Nose", "Sneezing", "Ear Pain", "Hearing Loss",
+        
+        // Dermatological
+        "Rash", "Itchy Skin", "Red Spots", "Blisters", "Swelling", "Bruising",
+        
+        // Urological
+        "Urinary Frequency", "Painful Urination", "Blood in Urine", "Lower Back Pain",
+        
+        // Special Senses
+        "Loss of Taste", "Loss of Smell", "Eye Pain", "Blurred Vision", "Double Vision",
+        
+        // Mental Health
+        "Anxiety", "Depression", "Sleep Disturbances", "Memory Problems", "Irritability"
+    ];
+
+    // Comprehensive disease database with medical accuracy
+    const diseaseDatabase = {
+        // CARDIOVASCULAR
+        "Myocardial Infarction (Heart Attack)": {
+            severity: "severe",
+            description: "Acute myocardial infarction due to coronary artery occlusion. Life-threatening emergency.",
+            key_symptoms: ["Chest Pain", "Chest Pressure", "Chest Heaviness", "Arm Pain", "Jaw Pain", "Shortness of Breath"],
+            associated_symptoms: ["Sweating", "Nausea", "Weakness", "Fatigue"],
+            diagnostic_criteria: "ST-elevation on ECG + elevated troponins + classic symptoms",
+            actions: ["CALL EMERGENCY SERVICES", "Chew Aspirin", "Nitroglycerin if prescribed"]
+        },
+        
+        "Stroke (CVA)": {
+            severity: "severe",
+            description: "Acute cerebrovascular accident due to ischemia or hemorrhage. Time-sensitive emergency.",
+            key_symptoms: ["Facial Drooping", "Slurred Speech", "Weakness on One Side", "Vision Changes", "Severe Headache"],
+            associated_symptoms: ["Confusion", "Dizziness", "Loss of Balance", "Numbness"],
+            diagnostic_criteria: "CT/MRI showing acute brain changes + neurological deficits",
+            actions: ["CALL EMERGENCY SERVICES", "Note time of onset", "Keep airway clear"]
+        },
+        
+        "Heart Failure": {
+            severity: "severe",
+            description: "Inability of the heart to pump blood effectively to meet body's needs.",
+            key_symptoms: ["Shortness of Breath", "Fatigue", "Swelling in Legs", "Chest Pain"],
+            associated_symptoms: ["Rapid Heartbeat", "Coughing", "Weight Gain", "Nausea"],
+            diagnostic_criteria: "Echocardiogram showing reduced ejection fraction + clinical symptoms",
+            actions: ["Cardiology referral", "Diuretics", "ACE inhibitors", "Monitor fluid intake"]
+        },
+        
+        // RESPIRATORY
+        "Pneumonia": {
+            severity: "severe",
+            description: "Inflammatory condition of lung parenchyma, usually infectious.",
+            key_symptoms: ["Cough", "Wet Cough", "Fever", "Shortness of Breath", "Chest Pain"],
+            associated_symptoms: ["Fatigue", "Chills", "Sweating", "Body Aches"],
+            diagnostic_criteria: "Consolidation on chest X-ray + fever + productive cough",
+            actions: ["Chest X-ray", "Antibiotics if bacterial", "Supportive care"]
+        },
+        
+        "Asthma": {
+            severity: "moderate",
+            description: "Chronic inflammatory disease of airways causing bronchospasm.",
+            key_symptoms: ["Wheezing", "Shortness of Breath", "Chest Tightness", "Cough"],
+            associated_symptoms: ["Coughing at Night", "Fatigue", "Trouble Sleeping"],
+            diagnostic_criteria: "Spirometry showing reversible airway obstruction",
+            actions: ["Bronchodilators", "Inhaled corticosteroids", "Avoid triggers", "Peak flow monitoring"]
+        },
+        
+        "COPD (Chronic Obstructive Pulmonary Disease)": {
+            severity: "severe",
+            description: "Progressive lung disease causing airflow limitation.",
+            key_symptoms: ["Chronic Cough", "Shortness of Breath", "Wheezing", "Chest Tightness"],
+            associated_symptoms: ["Fatigue", "Weight Loss", "Frequent Respiratory Infections"],
+            diagnostic_criteria: "Spirometry showing irreversible airflow limitation",
+            actions: ["Bronchodilators", "Pulmonary rehabilitation", "Oxygen therapy", "Smoking cessation"]
+        },
+        
+        // GASTROINTESTINAL
+        "Appendicitis": {
+            severity: "severe",
+            description: "Inflammation of the appendix. Surgical emergency if untreated.",
+            key_symptoms: ["Abdominal Cramps", "Pain in Lower Right Abdomen", "Nausea", "Vomiting"],
+            associated_symptoms: ["Low-grade Fever", "Loss of Appetite", "Bloating"],
+            diagnostic_criteria: "McBurney's point tenderness + elevated WBC + ultrasound findings",
+            actions: ["Immediate surgery", "IV antibiotics", "Abdominal imaging"]
+        },
+        
+        "Gastroenteritis": {
+            severity: "mild",
+            description: "Inflammation of stomach and intestines. Usually viral or bacterial.",
+            key_symptoms: ["Nausea", "Vomiting", "Diarrhea", "Stomach Ache"],
+            associated_symptoms: ["Abdominal Cramps", "Low-grade Fever", "Dehydration", "Weakness"],
+            diagnostic_criteria: "Clinical presentation + stool examination if needed",
+            actions: ["Oral rehydration", "BRAT diet", "Anti-emetics if needed", "Monitor hydration"]
+        },
+        
+        "Peptic Ulcer Disease": {
+            severity: "moderate",
+            description: "Ulceration of stomach or duodenal mucosa. Often H. pylori related.",
+            key_symptoms: ["Stomach Ache", "Burning Epigastric Pain", "Pain Relief After Eating"],
+            associated_symptoms: ["Nausea", "Bloating", "Loss of Appetite", "Black Stools"],
+            diagnostic_criteria: "Upper endoscopy showing ulcer + H. pylori testing",
+            actions: ["Endoscopy", "H. pylori testing", "Proton pump inhibitors", "Antibiotics if positive"]
+        },
+        
+        // INFECTIOUS DISEASES
+        "Malaria": {
+            severity: "severe",
+            description: "Protozoan infection transmitted by Anopheles mosquito. Endemic in tropical regions.",
+            key_symptoms: ["High Fever", "Chills", "Sweating", "Headache"],
+            associated_symptoms: ["Muscle Pain", "Nausea", "Weakness", "Jaundice"],
+            diagnostic_criteria: "Peripheral smear showing Plasmodium species + travel history",
+            actions: ["Blood smear", "Antimalarial therapy", "Hospital monitoring"]
+        },
+        
+        "Typhoid Fever": {
+            severity: "moderate",
+            description: "Systemic infection caused by Salmonella typhi. Water/food-borne.",
+            key_symptoms: ["High Fever", "Abdominal Pain", "Constipation/Diarrhea", "Headache"],
+            associated_symptoms: ["Weakness", "Rose spots", "Enlarged spleen", "Confusion"],
+            diagnostic_criteria: "Positive blood culture + Widal test + clinical presentation",
+            actions: ["Blood culture", "Antibiotic therapy", "Hydration", "Monitor complications"]
+        },
+        
+        "Dengue Fever": {
+            severity: "severe",
+            description: "Arboviral infection transmitted by Aedes aegypti. Can progress to dengue hemorrhagic fever.",
+            key_symptoms: ["High Fever", "Severe Headache", "Pain Behind Eyes", "Joint Pain"],
+            associated_symptoms: ["Muscle Pain", "Rash", "Nausea", "Bleeding manifestations"],
+            diagnostic_criteria: "NS1 antigen + dengue IgM/IgG + thrombocytopenia",
+            actions: ["Platelet count", "NS1 antigen test", "Supportive care", "Monitor for shock"]
+        },
+        
+        "Tuberculosis": {
+            severity: "severe",
+            description: "Chronic bacterial infection primarily affecting lungs.",
+            key_symptoms: ["Chronic Cough", "Coughing Blood", "Night Sweats", "Weight Loss"],
+            associated_symptoms: ["Low-grade Fever", "Fatigue", "Chest Pain", "Shortness of Breath"],
+            diagnostic_criteria: "Positive TB skin test + chest X-ray + sputum AFB",
+            actions: ["Chest X-ray", "Sputum examination", "Multi-drug therapy", "Contact tracing"]
+        },
+        
+        // NEUROLOGICAL
+        "Migraine": {
+            severity: "moderate",
+            description: "Primary headache disorder with neurologic and GI symptoms.",
+            key_symptoms: ["Severe Headache", "Throbbing Pain", "Nausea", "Photophobia"],
+            associated_symptoms: ["Phonophobia", "Visual Aura", "Vomiting", "Temporal Pulsation"],
+            diagnostic_criteria: "Specific headache characteristics + associated symptoms",
+            actions: ["Dark quiet room", "Triptans if available", "Hydration", "Preventive measures"]
+        },
+        
+        "Meningitis": {
+            severity: "severe",
+            description: "Inflammation of meninges covering the brain and spinal cord.",
+            key_symptoms: ["Severe Headache", "Stiff Neck", "High Fever", "Photophobia", "Nausea"],
+            associated_symptoms: ["Vomiting", "Confusion", "Skin Rash", "Seizures"],
+            diagnostic_criteria: "CSF analysis showing elevated WBC + protein + low glucose",
+            actions: ["Lumbar puncture", "IV antibiotics", "Hospital admission"]
+        },
+        
+        "Epilepsy": {
+            severity: "moderate",
+            description: "Chronic neurological disorder characterized by recurrent seizures.",
+            key_symptoms: ["Seizures", "Loss of Consciousness", "Convulsions", "Staring Spells"],
+            associated_symptoms: ["Confusion", "Tremors", "Memory Problems", "Mood Changes"],
+            diagnostic_criteria: "EEG showing epileptiform activity + clinical history",
+            actions: ["Anticonvulsant medications", "Avoid triggers", "Regular monitoring", "Emergency plan"]
+        },
+        
+        // ENDOCRINE
+        "Diabetes Mellitus": {
+            severity: "moderate",
+            description: "Metabolic disorder characterized by high blood glucose levels.",
+            key_symptoms: ["Excessive Thirst", "Frequent Urination", "Fatigue", "Blurred Vision"],
+            associated_symptoms: ["Increased Hunger", "Weight Loss", "Slow Healing", "Frequent Infections"],
+            diagnostic_criteria: "Fasting glucose >126 mg/dL + symptoms OR HbA1c >6.5%",
+            actions: ["Blood glucose monitoring", "Diabetic diet", "Medications", "Regular checkups"]
+        },
+        
+        "Hypothyroidism": {
+            severity: "moderate",
+            description: "Condition where thyroid gland doesn't produce enough hormones.",
+            key_symptoms: ["Fatigue", "Weight Gain", "Cold Intolerance", "Depression"],
+            associated_symptoms: ["Constipation", "Dry Skin", "Hair Loss", "Memory Problems"],
+            diagnostic_criteria: "Elevated TSH + low T4 levels",
+            actions: ["Thyroid function tests", "Levothyroxine replacement", "Regular monitoring", "Dietary modifications"]
+        },
+        
+        "Hyperthyroidism": {
+            severity: "moderate",
+            description: "Overactive thyroid gland producing excess hormones.",
+            key_symptoms: ["Weight Loss", "Heat Intolerance", "Anxiety", "Tremors"],
+            associated_symptoms: ["Rapid Heartbeat", "Sweating", "Increased Appetite", "Sleep Disturbances"],
+            diagnostic_criteria: "Low TSH + elevated T3/T4 levels",
+            actions: ["Thyroid function tests", "Antithyroid medications", "Radioactive iodine", "Beta-blockers"]
+        },
+        
+        // MENTAL HEALTH
+        "Major Depression": {
+            severity: "moderate",
+            description: "Common mental health disorder affecting mood and behavior.",
+            key_symptoms: ["Depression", "Loss of Interest", "Sleep Disturbances", "Fatigue"],
+            associated_symptoms: ["Appetite Changes", "Feelings of Worthlessness", "Concentration Problems", "Suicidal Thoughts"],
+            diagnostic_criteria: "Persistent sad mood + loss of interest + other symptoms for 2+ weeks",
+            actions: ["Psychiatric evaluation", "Antidepressant medication", "Psychotherapy", "Support groups"]
+        },
+        
+        "Anxiety Disorders": {
+            severity: "moderate",
+            description: "Group of disorders characterized by excessive fear or worry.",
+            key_symptoms: ["Anxiety", "Restlessness", "Fatigue", "Difficulty Concentrating"],
+            associated_symptoms: ["Irritability", "Muscle Tension", "Sleep Problems", "Panic Attacks"],
+            diagnostic_criteria: "Excessive anxiety + physical symptoms + functional impairment",
+            actions: ["Cognitive behavioral therapy", "Anxiolytic medications", "Relaxation techniques", "Stress management"]
+        },
+        
+        // UROLOGICAL
+        "Kidney Stones": {
+            severity: "severe",
+            description: "Hard deposits formed in kidneys causing severe pain.",
+            key_symptoms: ["Severe Abdominal Pain", "Back Pain", "Blood in Urine", "Painful Urination"],
+            associated_symptoms: ["Nausea", "Vomiting", "Fever", "Urinary Urgency"],
+            diagnostic_criteria: "CT scan showing stones + characteristic pain + blood in urine",
+            actions: ["CT scan", "Pain management", "Increase fluid intake", "Surgical removal if large"]
+        },
+        
+        "Urinary Tract Infection": {
+            severity: "mild",
+            description: "Bacterial infection affecting urinary system components.",
+            key_symptoms: ["Painful Urination", "Urinary Frequency", "Urgency", "Lower Back Pain"],
+            associated_symptoms: ["Cloudy Urine", "Blood in Urine", "Low-grade Fever", "Pelvic Pain"],
+            diagnostic_criteria: "UTI dipstick + urine microscopy + culture",
+            actions: ["Urine analysis", "Antibiotics", "Increased fluid intake", "Follow-up culture"]
+        },
+        
+        // MUSCULOSKELETAL
+        "Arthritis": {
+            severity: "moderate",
+            description: "Inflammation of joints causing pain and stiffness.",
+            key_symptoms: ["Joint Pain", "Joint Swelling", "Stiff Neck", "Back Pain"],
+            associated_symptoms: ["Reduced Range of Motion", "Fatigue", "Fever", "Weight Loss"],
+            diagnostic_criteria: "Joint examination + imaging + inflammatory markers",
+            actions: ["Anti-inflammatory medications", "Physical therapy", "Joint protection", "Weight management"]
+        },
+        
+        "Osteoporosis": {
+            severity: "moderate",
+            description: "Bone disease characterized by decreased bone density and increased fracture risk.",
+            key_symptoms: ["Back Pain", "Loss of Height", "Stooped Posture", "Fractures"],
+            associated_symptoms: ["Bone Pain", "Reduced Mobility", "Postural Changes"],
+            diagnostic_criteria: "DEXA scan showing low bone density (T-score < -2.5)",
+            actions: ["Calcium/vitamin D supplements", "Weight-bearing exercise", "Medications", "Fall prevention"]
+        },
+        
+        // DERMATOLOGICAL
+        "Psoriasis": {
+            severity: "moderate",
+            description: "Chronic autoimmune condition causing skin cell overproduction.",
+            key_symptoms: ["Red Patches", "Itchy Skin", "Thick Scales", "Joint Pain"],
+            associated_symptoms: ["Dry Skin", "Bleeding", "Swollen Joints", "Nail Changes"],
+            diagnostic_criteria: "Clinical examination + skin biopsy showing characteristic changes",
+            actions: ["Topical treatments", "Phototherapy", "Systemic medications", "Moisturizers"]
+        },
+        
+        "Eczema (Atopic Dermatitis)": {
+            severity: "mild",
+            description: "Chronic skin condition causing inflammation and irritation.",
+            key_symptoms: ["Itchy Skin", "Rash", "Dry Skin", "Red Patches"],
+            associated_symptoms: ["Swelling", "Cracking", "Oozing", "Sleep Disturbances"],
+            diagnostic_criteria: "Clinical presentation + personal/family history of allergies",
+            actions: ["Moisturizers", "Topical corticosteroids", "Avoid triggers", "Antihistamines"]
+        },
+        
+        // HEMATOLOGICAL
+        "Anemia": {
+            severity: "moderate",
+            description: "Condition where blood lacks adequate healthy red blood cells.",
+            key_symptoms: ["Fatigue", "Weakness", "Pale Skin", "Shortness of Breath"],
+            associated_symptoms: ["Dizziness", "Cold Hands and Feet", "Headaches", "Brittle Nails"],
+            diagnostic_criteria: "Low hemoglobin/hematocrit levels on complete blood count",
+            actions: ["Complete blood count", "Iron studies", "B12/folate levels", "Dietary supplements"]
+        },
+        
+        "Leukemia": {
+            severity: "severe",
+            description: "Cancer of blood-forming tissues affecting white blood cell production.",
+            key_symptoms: ["Fatigue", "Frequent Infections", "Easy Bleeding", "Bone Pain"],
+            associated_symptoms: ["Fever", "Night Sweats", "Weight Loss", "Swollen Lymph Nodes"],
+            diagnostic_criteria: "Blood tests showing abnormal white blood cells + bone marrow biopsy",
+            actions: ["Oncology referral", "Chemotherapy", "Radiation therapy", "Supportive care"]
+        },
+        
+        // ENDOCRINE METABOLIC
+        "Hypoglycemia": {
+            severity: "moderate",
+            description: "Low blood sugar levels causing various symptoms.",
+            key_symptoms: ["Sweating", "Shakiness", "Hunger", "Dizziness"],
+            associated_symptoms: ["Irritability", "Confusion", "Rapid Heartbeat", "Weakness"],
+            diagnostic_criteria: "Blood glucose <70 mg/dL + symptoms relieved by glucose",
+            actions: ["Check blood sugar", "Glucose tablets", "Complex carbohydrates", "Monitor closely"]
+        },
+        
+        "Adrenal Insufficiency": {
+            severity: "severe",
+            description: "Condition where adrenal glands don't produce enough hormones.",
+            key_symptoms: ["Fatigue", "Weight Loss", "Low Blood Pressure", "Abdominal Pain"],
+            associated_symptoms: ["Nausea", "Vomiting", "Dizziness", "Dark Skin Patches"],
+            diagnostic_criteria: "Low cortisol levels + ACTH stimulation test",
+            actions: ["Hormone replacement", "Corticosteroids", "Electrolyte monitoring", "Emergency plan"]
+        },
+        
+        // RHEUMATOLOGICAL
+        "Rheumatoid Arthritis": {
+            severity: "moderate",
+            description: "Autoimmune disorder causing joint inflammation and deformity.",
+            key_symptoms: ["Joint Pain", "Joint Swelling", "Morning Stiffness", "Fatigue"],
+            associated_symptoms: ["Fever", "Weight Loss", "Rheumatoid Nodules", "Eye Problems"],
+            diagnostic_criteria: "Rheumatoid factor + anti-CCP antibodies + joint imaging",
+            actions: ["Disease-modifying drugs", "Physical therapy", "Joint protection", "Regular monitoring"]
+        },
+        
+        "Systemic Lupus Erythematosus": {
+            severity: "severe",
+            description: "Autoimmune disease affecting multiple organ systems.",
+            key_symptoms: ["Fatigue", "Joint Pain", "Skin Rash", "Fever"],
+            associated_symptoms: ["Photosensitivity", "Hair Loss", "Mouth Ulcers", "Chest Pain"],
+            diagnostic_criteria: "Antinuclear antibodies + clinical criteria + organ involvement",
+            actions: ["Immunosuppressants", "Anti-inflammatory drugs", "Sun protection", "Regular monitoring"]
+        }
+    };
+
+    // State management
+    let selectedSymptoms = [];
+
+    // DOM Elements
+    const symptomSearch = document.getElementById('symptomSearch');
+    const suggestionsBox = document.getElementById('suggestionsBox');
+    const selectedTags = document.getElementById('selectedTags');
+    const resultsPanel = document.getElementById('resultsPanel');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // Event Listeners
+    symptomSearch.addEventListener('input', showSuggestions);
+    analyzeBtn.addEventListener('click', runDiagnosis);
+    clearBtn.addEventListener('click', clearAll);
+
+    // Close suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!suggestionsBox.contains(e.target) && e.target !== symptomSearch) {
+            suggestionsBox.style.display = 'none';
+        }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'k') {
+            e.preventDefault();
+            symptomSearch.focus();
+        }
+    });
+
+    // Function to show symptom suggestions
+    function showSuggestions() {
+        const val = symptomSearch.value.toLowerCase();
+        suggestionsBox.innerHTML = '';
+        
+        if (val.length < 1) {
+            suggestionsBox.style.display = 'none';
+            return;
+        }
+
+        const matches = symptomDatabase.filter(s => 
+            s.toLowerCase().includes(val) && 
+            !selectedSymptoms.includes(s)
+        );
+
+        if (matches.length > 0) {
+            suggestionsBox.style.display = 'block';
+            matches.slice(0, 10).forEach(match => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerHTML = `<span>${match}</span> <i class="fas fa-plus" style="font-size: 12px; color: var(--accent);"></i>`;
+                div.onclick = () => addSymptom(match);
+                suggestionsBox.appendChild(div);
+            });
+        } else {
+            suggestionsBox.style.display = 'none';
+        }
+    }
+
+    // Function to add a symptom
+    function addSymptom(symptom) {
+        if (selectedSymptoms.includes(symptom)) return;
+        
+        selectedSymptoms.push(symptom);
+        renderTags();
+        symptomSearch.value = '';
+        suggestionsBox.style.display = 'none';
+        symptomSearch.focus();
+    }
+
+    // Function to remove a symptom
+    function removeSymptom(symptom) {
+        selectedSymptoms = selectedSymptoms.filter(s => s !== symptom);
+        renderTags();
+    }
+
+    // Function to render selected symptom tags
+    function renderTags() {
+        selectedTags.innerHTML = '';
+        
+        selectedSymptoms.forEach(s => {
+            const tag = document.createElement('div');
+            tag.className = 'tag remove';
+            tag.innerHTML = `${s} <i class="fas fa-times"></i>`;
+            tag.querySelector('i').onclick = (e) => {
+                e.stopPropagation();
+                removeSymptom(s);
+            };
+            selectedTags.appendChild(tag);
+        });
+    }
+
+    // Function to clear all symptoms
+    function clearAll() {
+        selectedSymptoms = [];
+        renderTags();
+        resultsPanel.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-user-md"></i>
+                <h3 style="color: var(--gold);">Awaiting Clinical Data</h3>
+                <p>Enter symptoms to analyze potential conditions.</p>
+            </div>
+        `;
+        symptomSearch.value = '';
+    }
+
+    // Enhanced diagnostic engine
+    function runDiagnosis() {
+        if (selectedSymptoms.length === 0) {
+            alert("Please enter at least one symptom for analysis.");
+            return;
+        }
+
+        // Show loading state
+        resultsPanel.innerHTML = `
+            <div style="text-align:center; padding: 40px; color: var(--text-light);">
+                <i class="fas fa-circle-notch fa-spin" style="font-size: 30px; color: var(--accent);"></i>
+                <p style="margin-top:10px;">Analyzing clinical patterns...</p>
+            </div>
+        `;
+
+        // Process diagnosis after short delay to allow UI update
+        setTimeout(() => {
+            calculateDisease();
+        }, 500);
+    }
+
+    function calculateDisease() {
+        let results = [];
+
+        for (const [disease, data] of Object.entries(diseaseDatabase)) {
+            let keyMatches = 0;
+            let assocMatches = 0;
+            let totalPossibleKey = data.key_symptoms.length;
+            let totalPossibleAssoc = data.associated_symptoms.length;
+
+            // Count key symptom matches
+            selectedSymptoms.forEach(symptom => {
+                if (data.key_symptoms.includes(symptom)) {
+                    keyMatches++;
+                } else if (data.associated_symptoms.includes(symptom)) {
+                    assocMatches++;
+                }
+            });
+
+            // Calculate score based on key symptom coverage
+            let keyScore = totalPossibleKey > 0 ? (keyMatches / totalPossibleKey) * 100 : 0;
+            
+            // Add associated symptom bonus (lower weight)
+            let assocScore = totalPossibleAssoc > 0 ? (assocMatches / totalPossibleAssoc) * 30 : 0;
+            
+            // Combined score with emphasis on key symptoms
+            let combinedScore = Math.min(99, keyScore * 0.8 + assocScore * 0.2);
+            
+            // Apply minimum threshold for meaningful results
+            if (combinedScore > 10) {
+                results.push({
+                    name: disease,
+                    score: Math.round(combinedScore),
+                    info: data
+                });
+            }
+        }
+
+        // Sort by score (descending)
+        results.sort((a, b) => b.score - a.score);
+
+        // Display results
+        resultsPanel.innerHTML = '';
+        
+        if (results.length === 0) {
+            resultsPanel.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h3>No Significant Matches</h3>
+                    <p>Symptoms don't clearly indicate a specific condition. Consult a doctor.</p>
+                </div>`;
+            return;
+        }
+
+        results.forEach((res, index) => {
+            const isTop = index === 0;
+            const badgeClass = res.info.severity === 'severe' ? 'sev-severe' : 
+                              (res.info.severity === 'moderate' ? 'sev-moderate' : 'sev-mild');
+            
+            const html = `
+                <div class="diagnosis-card ${isTop ? 'top-match' : ''}" style="animation-delay: ${index * 0.1}s">
+                    <div class="match-score">${res.score}%</div>
+                    <span class="severity-badge ${badgeClass}">${res.info.severity}</span>
+                    <h3 class="disease-title">${res.name}</h3>
+                    <p class="disease-desc">${res.info.description}</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <strong style="font-size: 14px; color: var(--text-main); display: block; margin-bottom: 8px;">
+                            Key Indicators:
+                        </strong>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                            ${res.info.key_symptoms.map(s => 
+                                selectedSymptoms.includes(s) ? 
+                                    `<span style="
+                                        font-size:12px; 
+                                        background:linear-gradient(135deg, var(--success), #22c55e); 
+                                        padding:4px 8px; 
+                                        border-radius:4px; 
+                                        color:white;
+                                        border:1px solid rgba(34, 197, 94, 0.3);
+                                    ">✓ ${s}</span>` :
+                                    `<span style="
+                                        font-size:12px; 
+                                        background:rgba(34, 197, 94, 0.1); 
+                                        padding:4px 8px; 
+                                        border-radius:4px; 
+                                        color:#a3e635;
+                                        border:1px solid rgba(34, 197, 94, 0.2);
+                                    ">${s}</span>`
+                            ).join('')}
+                        </div>
+                        
+                        <strong style="font-size: 14px; color: var(--text-main); display: block; margin-bottom: 8px;">
+                            Recommended Actions:
+                        </strong>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px;">
+                            ${res.info.actions.map(action => 
+                                `<span style="
+                                    font-size:12px; 
+                                    background:rgba(15, 23, 42, 0.5); 
+                                    padding:6px 10px; 
+                                    border-radius:6px; 
+                                    border:1px solid var(--border);
+                                    color: var(--text-light);
+                                ">${action}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: ${res.score}%"></div>
+                    </div>
+                </div>
+            `;
+            resultsPanel.appendChild(document.createElement('div')).outerHTML = html;
+        });
+    }
+
+    // Initialize with focus
+    window.onload = () => {
+        symptomSearch.focus();
+    };
+</script>
+</body>
+</html>
